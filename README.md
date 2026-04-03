@@ -204,8 +204,8 @@ The training time is 3-4 days for Top H-series GPU. We beleive that training sho
 <br>
 
 # Citation 📚 
-```
 If you make use of our work, please cite our paper.
+```
 @article{wang2026robovip,
   title={RoboVIP: Multi-View Video Generation with Visual Identity Prompting Augments Robot Manipulation},
   author={Wang, Boyang and Zhang, Haoran and Zhang, Shujie and Hao, Jinkun and Jia, Mingda and Lv, Qi and Mao, Yucheng and Lyu, Zhaoyang and Zeng, Jia and Xu, Xudong and others},
