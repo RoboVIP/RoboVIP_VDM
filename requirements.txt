@@ -1,0 +1,29 @@
+pandas
+tqdm
+opencv-python
+numpy==1.26.0
+ffmpeg-python
+bitsandbytes
+omegaconf
+decord
+peft
+# spacy
+matplotlib
+torchscale
+ftfy
+regex
+transformers>=4.46.2                # Recommended
+diffusers==0.36.0
+qwen-vl-utils[decord]==0.0.8        
+sentencepiece
+tensorflow==2.15.0.post1           
+h5py
+scikit-learn
+hydra-core
+scikit-image
+imageio-ffmpeg
+git+https://github.com/facebookresearch/segment-anything.git
+git+https://github.com/facebookresearch/sam2.git
+hf_transfer
+tensorflow-datasets
+git+https://github.com/openai/CLIP.git

@@ -1,0 +1,104 @@
+experiment_name: RoboVIP_Droid
+
+# Model Setting
+base_model_path: Wan-AI/Wan2.1-I2V-14B-720P-Diffusers
+pretrained_transformer_path:  
+use_learned_positional_embeddings: True
+use_rotary_positional_embeddings: True
+
+
+# LoRA Setting
+lora_alpha: 256           # 128 for Bridge; 256 for Droid 
+lora_rank: 256   
+
+
+# Dataset Setting
+csv_train_folder_paths: [ 
+                            [csv_files/Droid_RoboObj_Segmentation_panoptic, [ [view_wrist1], [ANY] ] ],        # Fixed the first view to be wrist view; the second one can be arbitrary    
+                        ] 
+csv_validation_folder_path: [csv_files/Droid_Val_RoboObj_Segmentation_panoptic, [ [view_wrist1], [ANY] ] ]      
+dataset_type: MV2MV               # This is fixed code provided in the train_transformer_motion.py
+dataloader_num_workers: 6         # This should be per GPU for training; for Debug, we set to 1; otherwise, recommend to use 4-6 based on your CPU core
+
+
+# Multi View and ID Setting
+unit_height: 320                  # Height and Width for single view video
+unit_width: 416                   # For Bridge, just 256x256 is fine; For Droid, we set 320x416, a slightly bigger resolution
+num_unit_on_row: 2                # This value should be aligned with video_names_ordering
+num_unit_on_column: 1
+max_num_frames: 49                # Must be 4N + 1; For Droid we use 49 frames, because 81 frames training time is too long
+interpolation_frame_num: 1
+ID_resize_range: [0.8, 1.2]       # How much resolution we want to randomly resize; This is a kind of augmentation
+max_num_ID_page: 1                # We want to restrict the compute used on ID.
+
+
+# Denoise
+noised_image_dropout: 0.05       
+train_sampling_steps: 1000
+noise_scheduler_kwargs:
+  num_train_timesteps: 1000
+  shift: 5.0
+  use_dynamic_shifting: false
+  base_shift: 0.5
+  max_shift: 1.15
+  base_image_seq_len: 256
+  max_image_seq_len: 4096
+
+
+# Text Setting
+empty_text_prompt: False          
+caption_type: Qwen_prompts        # name of the caption in csv
+text_mask_ratio: 0.05             # Follow InstructPix2Pix
+max_text_seq_length: 512          # 512 For the Wan
+
+
+# Training Setting
+resume_from_checkpoint: False     # latest / False
+max_train_steps: 15002            # 15K Training, +2 iter for sanity check purpose
+train_batch_size: 1               # batch size per GPU 
+gradient_accumulation_steps: 4    # This should be set to 1 usually
+checkpointing_steps: 2500         # Check point frequeuncy, don't recommend to be too frequent
+checkpoints_total_limit: 6        # Transformer are too large, this size is too big (~32 GB per checkpoint)
+mixed_precision: bf16             # CogvideoX official code usaully use bf16
+gradient_checkpointing: True      # This will save the memory but slower; Even if I have 80GB memory, this is still needed to open; else, OOM
+seed: 28872887
+output_folder: checkpoints/
+logging_name: logging
+nccl_timeout: 1800
+
+
+# Validation Setting  
+validation_step: 2500             # Don't set too frequent, which will be very resource consuming
+first_iter_validation: True       # Whether we do the first iter validation
+num_inference_steps: 50
+
+
+
+# Learning Rate and Optimizer
+optimizer: adamw                  # Choose between ["adam", "adamw", "prodigy"]
+learning_rate: 5e-5               # 1e-4 might be too big
+scale_lr: False                    
+lr_scheduler: constant_with_warmup        # Most cases should be constant
+adam_beta1: 0.9                           # This Setting is different from CogVideoX, we follow VideoFun 
+adam_beta2: 0.999              
+# adam_beta3: 0.98
+lr_power: 1.0
+lr_num_cycles: 1.0  
+initial_grad_norm_ratio: 5
+abnormal_norm_clip_start: 1000    # Follow VideoFun
+max_grad_norm: 0.05               # Follow VideoFun
+prodigy_beta3:                    # Coefficients for computing the Prodigy optimizer's stepsize using running averages. If set to None, uses the value of square root of beta2
+use_8bit_adam: True               # This saves a lot of GPU memory, but slightly slower
+adam_weight_decay: 1e-4           
+adam_epsilon: 1e-10
+lr_warmup_steps: 100
+
+
+
+# Other Setting
+report_to: tensorboard
+allow_tf32: True
+revision: 
+variant:
+cache_dir:
+tracker_name:
