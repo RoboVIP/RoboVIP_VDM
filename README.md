@@ -6,6 +6,15 @@
 
 # RoboVIP: Multi-View Video Generation with Visual Identity Prompting Augments Robot Manipulation
 
+<div align="center">
+
+[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2601.05241)
+[![Website](https://img.shields.io/badge/Project-Website-pink?logo=googlechrome&logoColor=white)](https://robovip.github.io/RoboVIP/)
+<a href="https://huggingface.co/HikariDawn/RoboVIP_Droid"><img src="https://img.shields.io/static/v1?label=%F0%9F%A4%97%20Hugging%20Face&message=Weight&color=orange"></a>
+<a href="https://huggingface.co/datasets/HikariDawn/RoboVIP_data"><img src="https://img.shields.io/static/v1?label=%F0%9F%A4%97%20Hugging%20Face&message=Data&color=orange"></a>
+
+</div>
+
 We propose RoboVIP, a multi-view inpainting-based video diffusion model with identity reference as conditions to augment robotics manipulation data in both simulation and real-world robot setup. 
 
 
